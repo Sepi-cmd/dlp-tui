@@ -1,0 +1,27 @@
+[package]
+name = "dlp-tui"
+version = "0.1.0"
+edition = "2021"
+description = "Keyboard-first ratatui wrapper around yt-dlp: audio-first extraction, batch browser, queue and logs"
+license = "MIT"
+rust-version = "1.75"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+crossterm = { version = "0.28", features = ["event-stream"] }
+dirs = "6"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+libc = "0.2"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+shell-words = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time"] }
+toml = "0.8"
+unicode-width = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
